@@ -4,7 +4,7 @@
   "prompt": "Hobbie hat ein Winterbild auf kariertem Papier versteckt. Nur die Zahlen am Rand sind noch zu sehen. Finde heraus, welche Kästchen ausgemalt werden müssen, und enthülle sein Bild.",
   "fragment": "E",
   "version": 1,
-  "auto": true,
+  "auto": false,
   "hints": [
     "Beginne mit den längsten Zahlenblöcken. Markiere die Felder, die bei jeder möglichen Position belegt sind.",
     "Zwischen zwei Zahlenblöcken muss mindestens ein leeres Feld liegen. Markiere sicher leere Felder mit einem Kreuz.",

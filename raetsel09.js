@@ -11,7 +11,6 @@ root.innerHTML=`<div class="nono"><div class="nono-head"><img src="tiere/hase.pn
 root.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=+b.dataset.mode;draw(root);});
 root.querySelectorAll('[data-cell]').forEach(b=>b.onclick=()=>{const i=+b.dataset.cell;board[i]=board[i]===mode?0:mode;save();draw(root);root.querySelector(`[data-cell="${i}"]`)?.focus();});
 root.querySelector('[data-reset]').onclick=()=>{board=fresh();save();draw(root);};
-if(check())queueMicrotask(()=>{if(check()&&root.isConnected)callback?.();});
 }
 window.AdventPuzzle.register(9,{render,check,reset(){board=fresh();try{localStorage.removeItem(key);}catch{}}});
 })();
