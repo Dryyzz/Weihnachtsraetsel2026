@@ -380,7 +380,7 @@ function renderCalendar() {
     button.innerHTML = `
       <span class="door-mark">${complete ? "✓" : open ? "✳" : "✧"}</span>
       <span class="door-number">${String(puzzle.day).padStart(2, "0")}</span>
-      <span class="door-caption">${complete ? "Gelöst" : open ? "Brief öffnen" : "Versiegelt"}</span>
+      <span class="door-caption">${complete ? "Gelöst" : open ? "Rätsel öffnen" : "Versiegelt"}</span>
     `;
 
     button.addEventListener("click", () => openPuzzle(index));
@@ -391,6 +391,20 @@ function renderCalendar() {
 
   $("#progress-label").textContent = `${count} / 12 gelöst`;
   $("#progress-fill").style.width = `${count / 12 * 100}%`;
+  const slots = $("#key-slots");
+  if (slots) {
+    const previous = Array.from(slots.children, el => el.textContent);
+    const days = DAYS.filter(day => day !== 23);
+    slots.replaceChildren(...days.map((day, i) => {
+      const cell = document.createElement("span");
+      const letter = isSolved(day) && savedState.fragments[day];
+      cell.textContent = letter || "?";
+      cell.setAttribute("aria-label", `${day}. Dezember: ${letter || "noch unbekannt"}`);
+      if (letter && previous[i] === "?") cell.classList.add("key-new");
+      return cell;
+    }));
+    $("#key-count").textContent = `${days.filter(day => isSolved(day) && savedState.fragments[day]).length} von 11 Buchstaben entdeckt`;
+  }
 }
 
 
@@ -406,7 +420,7 @@ async function openPuzzle(index) {
   if (entry.day >= 9) {
     active = null;
     content.textContent = "Rätsel wird geladen …";
-    $("#dialog-date").textContent = `BRIEF NR. ${String(entry.day).padStart(2, "0")}`;
+    $("#dialog-date").textContent = `RÄTSEL NR. ${String(entry.day).padStart(2, "0")}`;
     $("#puzzle-title").textContent = "Türchen " + entry.day;
     $("#puzzle-prompt").textContent = "";
     $("#feedback").textContent = "";
@@ -432,7 +446,7 @@ async function openPuzzle(index) {
   dialValues = [0, 0, 0];
 
   $("#dialog-date").textContent =
-    `BRIEF NR. ${String(active.day).padStart(2, "0")}`;
+    `RÄTSEL NR. ${String(active.day).padStart(2, "0")}`;
 
   $("#puzzle-title").textContent = active.title;
   $("#puzzle-prompt").textContent = active.prompt;
@@ -523,7 +537,7 @@ function renderPuzzle() {
     const current = active;
     $("#check-answer").hidden = current.auto !== false;
     current.api.render(content, () => {
-      if (active === current && dialog.open && !isSolved(current.day)) checkAnswer();
+      if (current.auto !== false && active === current && dialog.open && !isSolved(current.day)) checkAnswer();
     }, { fragments: { ...savedState.fragments } });
     return;
   }

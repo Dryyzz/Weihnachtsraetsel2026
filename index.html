@@ -15,6 +15,16 @@
   <link rel="stylesheet" href="chiffre.css?v=1">
   <link rel="stylesheet" href="spiegel.css?v=1">
   <link rel="stylesheet" href="detektiv.css?v=1">
+  <style>
+    .winter-key{text-align:center;margin:24px 0 8px;color:inherit}
+    .winter-key h3{margin:0 0 12px;font-size:1.15rem}
+    #key-slots{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;max-width:460px;margin:auto}
+    #key-slots span{border:1px solid #cdbfa5;background:#eee3cf;border-radius:4px;padding:8px 0;font-weight:700;color:#655743}
+    .winter-key p{font-size:.85rem;margin:8px 0}
+    @keyframes key-glow{50%{background:#d9e5c9;box-shadow:0 0 10px #a5b58d}}
+    .key-new{animation:key-glow 1.2s ease}
+    @media(prefers-reduced-motion:reduce){.key-new{animation:none}}
+  </style>
 </head>
 <body>
   
@@ -49,6 +59,12 @@
       <div id="calendar" class="calendar-grid"
           aria-label="Adventskalender mit zwölf Türchen">
       </div>
+      <div class="winter-key">
+        <h3>Dein Weihnachtsschlüssel</h3>
+        <div id="key-slots"></div>
+        <p id="key-count"></p>
+        <p>Sammle alle Buchstaben. Am 23. Dezember wirst du sie brauchen.</p>
+      </div>
     </section>
 
         
@@ -66,10 +82,10 @@
 
   <dialog id="puzzle-dialog">
     <article class="letter">
-      <button class="close" id="close-dialog" aria-label="Brief schließen">×</button>
+      <button class="close" id="close-dialog" aria-label="Rätsel schließen">×</button>
 
       <div class="letter-top">
-        <span id="dialog-date">BRIEF NR. 01</span>
+        <span id="dialog-date">RÄTSEL NR. 01</span>
         <span>✳</span>
       </div>
 
@@ -103,6 +119,6 @@
   <script src="chiffre.js?v=2"></script>
   <script src="spiegel.js?v=2"></script>
   <script src="detektiv.js?v=1"></script>
-  <script src="script.js?v=10"></script>
+  <script src="script.js?v=12"></script>
 </body>
 </html>
