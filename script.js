@@ -463,7 +463,12 @@ function renderPuzzle() {
   }
 
   if (active.kind === "spiegel") {
-    SpiegelPuzzle.render(content);
+    $("#check-answer").hidden = true;
+
+    SpiegelPuzzle.render(content, () => {
+      checkAnswer();
+    });
+
     return;
   }
 
@@ -783,6 +788,10 @@ function checkAnswer() {
 
   if (active.kind === "chiffre") {
     correct = ChiffrePuzzle.check();
+  }
+
+  if (active.kind === "spiegel") {
+    correct = SpiegelPuzzle.check();
   }
 
   if (active.kind === "input" || active.kind === "circuit") {
