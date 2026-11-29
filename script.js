@@ -48,25 +48,17 @@ const puzzles = [
 
   {
     day: 5,
-    title: "Das Licht der Sterne",
-    kind: "circuit",
+    title: "Das Spiegelkabinett",
+    kind: "spiegel",
     prompt:
-      "Eine kleine Schaltung steuert das Licht im Fenster.\n\n" +
-      "Die Eingänge haben folgende Werte:\n" +
-      "A = 1, B = 0, C = 1\n\n" +
-      "Die Schaltung arbeitet von links nach rechts:\n\n" +
-      "1. Berechne A XOR B.\n" +
-      "2. Berechne NICHT C ODER B.\n" +
-      "3. Verknüpfe die beiden Ergebnisse mit UND.\n" +
-      "4. ODER das Ergebnis mit A UND C.\n\n" +
-      "Welchen Wert hat der Ausgang? Gib 0 oder 1 ein.",
-    visual: "((A XOR B) UND (NICHT C ODER B)) ODER (A UND C)",
-    answer: "1",
+      "Peanut und Mimi haben ein wenig mit Licht und Spiegeln experimentiert. Dabei ist ein ziemlich verzwicktes Spiegelkabinett entstanden.\n\n" +
+      "Mimi ist überzeugt, dass sich der Lichtstrahl durch das gesamte Spielfeld lenken lässt. Peanut hat allerdings schon so viele Spiegel verdreht, dass die beiden den Überblick verloren haben.\n\n" +
+      "Schaffst du es, alle Lichtfänger zum Leuchten zu bringen?",
     fragment: "N",
     hints: [
-      "XOR ist genau dann 1, wenn die beiden Eingänge unterschiedlich sind.",
-      "NICHT C ist 0. ODER verknüpft ergibt das mit B ebenfalls 0.",
-      "A XOR B = 1. Der erste UND-Teil ist 1 UND 0 = 0. A UND C = 1. Also 0 ODER 1 = 1."
+      "Nicht jeder Spiegel wird für die Lösung benötigt.",
+      "Versuche, den Lichtstrahl zunächst zu einem der Lichtfänger zu lenken.",
+      "Du kannst auch vom grünen Zielpunkt aus rückwärts überlegen, welchen Weg der Lichtstrahl nehmen muss."
     ]
   },
 
@@ -467,6 +459,11 @@ function renderPuzzle() {
 
   if (active.kind === "chiffre") {
     ChiffrePuzzle.render(content);
+    return;
+  }
+
+  if (active.kind === "spiegel") {
+    SpiegelPuzzle.render(content);
     return;
   }
 
@@ -911,6 +908,10 @@ function showSolved() {
 
     if (active.kind === "chiffre") {
       ChiffrePuzzle.reset();
+    }
+
+    if (active.kind === "spiegel") {
+      SpiegelPuzzle.reset();
     }
 
     persist();
