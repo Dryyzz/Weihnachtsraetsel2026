@@ -781,3 +781,39 @@ footer span:nth-child(2) {
     letter-spacing: .06em;
   }
 }
+
+.winter-title h1 {
+  position: relative;
+  display: inline-block;
+  font-size: clamp(24px, 5vw, 48px);
+  letter-spacing: -0.025em;
+  padding: 18px 22px 12px;
+}
+
+.winter-title h1::before,
+.winter-title h1::after {
+  position: absolute;
+  color: #fffdf8;
+  text-shadow: 0 1px 3px #9eaaae;
+  font-size: 0.48em;
+  font-weight: normal;
+  pointer-events: none;
+}
+
+.winter-title h1::before {
+  content: "❄";
+  top: 0;
+  left: 0;
+  transform: rotate(-15deg);
+}
+
+.winter-title h1::after {
+  content: "❄";
+  right: 0;
+  bottom: 5px;
+  transform: rotate(20deg);
+}
+
+.winter-title {
+  text-align: center;
+}
