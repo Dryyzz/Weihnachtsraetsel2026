@@ -1,15 +1,16 @@
 
 .animal-row {
-  display: flex;
+  display: flex !important;
+  flex-direction: row !important;
   justify-content: space-between;
   align-items: flex-end;
-  padding: 0 24px;
-  gap: 16px;
+  padding: 0 35px;
+  gap: 20px;
 }
 
 .animal-top {
-  margin-top: 10px;
-  margin-bottom: 8px;
+  margin-top: 8px;
+  margin-bottom: 5px;
 }
 
 .animal-bottom {
@@ -17,75 +18,95 @@
   margin-bottom: 20px;
 }
 
-.animal-group {
-  display: flex;
-  align-items: flex-end;
-  gap: 8px;
-}
-
 .animal-row img {
   display: block;
   height: auto;
   object-fit: contain;
   pointer-events: none;
+  max-width: none;
 }
 
-.ente {
-  width: 110px;
+/* Ente oben links */
+.animal-row .ente {
+  width: 105px;
+  margin-bottom: 5px;
 }
 
-.hase {
-  width: 75px;
+/* Gemeinsame Gruppen */
+.animal-row .animal-group {
+  position: relative;
+  display: block !important;
+  flex-shrink: 0;
+  width: 220px;
+  height: 125px;
 }
 
-.ringelschwanz {
-  width: 145px;
+.animal-group img {
+  position: absolute;
 }
 
-.wildschwein-gross {
-  width: 145px;
-}
-
-.wildschwein-klein {
+/* Hase und Nasenbär */
+.animal-top .hase {
   width: 65px;
+  left: 15px;
+  bottom: 15px;
+  transform: scaleX(-1);
 }
 
-.maus {
+.animal-top .ringelschwanz {
+  width: 130px;
+  right: 0;
+  bottom: 2px;
+}
+
+/* Einzelnes Wildschwein */
+.animal-row .wildschwein-gross {
+  width: 115px;
+  align-self: flex-start;
+  transform: scaleX(-1);
+}
+
+/* Kleine Wildschweine und Maus */
+.animal-bottom .animal-group {
+  width: 205px;
+  height: 100px;
+}
+
+.animal-bottom .wildschwein-klein:first-child {
+  width: 70px;
+  left: 0;
+  bottom: 30px;
+  transform: scaleX(-1);
+}
+
+.animal-bottom .maus {
   width: 42px;
+  left: 80px;
+  bottom: 4px;
+}
+
+.animal-bottom .wildschwein-klein:last-child {
+  width: 78px;
+  right: 0;
+  bottom: 15px;
 }
 
 /* Smartphone */
 @media (max-width: 600px) {
   .animal-row {
-    padding: 0 8px;
-    gap: 8px;
+    padding: 0 10px;
+    gap: 0;
   }
 
-  .animal-group {
-    gap: 4px;
-  }
-
-  .ente {
+  .animal-row .ente {
     width: 70px;
   }
 
-  .hase {
-    width: 48px;
+  .animal-row .animal-group {
+    zoom: 0.65;
   }
 
-  .ringelschwanz {
+  .animal-row .wildschwein-gross {
     width: 85px;
-  }
-
-  .wildschwein-gross {
-    width: 95px;
-  }
-
-  .wildschwein-klein {
-    width: 40px;
-  }
-
-  .maus {
-    width: 26px;
   }
 }
