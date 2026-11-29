@@ -34,9 +34,10 @@ const puzzles = [
     title: "Stripys Geheimcode",
     kind: "chiffre",
     prompt:
-      "Rätselmeister Stripy hat eine verschlüsselte Nachricht für dich vorbereitet. Den Schlüssel dazu hat er in drei seiner Knobeleien versteckt.\n\n" +
-      "Löse seine Aufgaben, knacke den Geheimcode und finde heraus, welchen Hinweis Quacksie in ihrem Buch für dich bereithält.\n\n" +
-      "Stripy ist gespannt, ob du seinen Code knacken kannst.",
+    "Rätselmeister Stripy hat sich heute etwas Besonderes für dich ausgedacht: eine geheime Nachricht, die nicht jeder entschlüsseln kann.\n\n" +
+    "Den passenden Schlüssel hat er in drei seiner Knobeleien versteckt. Löse seine Aufgaben und nutze die Chiffrierscheibe, um herauszufinden, was seine Nachricht verbirgt.\n\n" +
+    "Doch damit ist Stripys Herausforderung noch nicht beendet …\n\n" +
+    "Ob du all seine Rätsel meistern kannst?",
     fragment: "I",
     hints: [
       "Jede der drei Notizen liefert genau eine Ziffer des Schlüssels.",
