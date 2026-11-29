@@ -11,23 +11,21 @@ const STORAGE_KEY = "raetselstube-2026-v2";
 const DAYS = [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23];
 
 const puzzles = [
+  
   {
     day: 1,
-    title: "Der mathematische Tresor",
-    kind: "input",
+    title: "Wer versteckt sich wo?",
+    kind: "hide",
     prompt:
-      "Im Tresor liegen zwei unbekannte Zahlen: x und y. " +
-      "Auf einem Zettel stehen zwei Gleichungen:\n\n" +
-      "2x + y = 17\n" +
-      "x + 2y = 19\n\n" +
-      "Der Code besteht aus x gefolgt von y. Welche zwei Ziffern öffnen den Tresor?",
-    visual: "2x + y = 17     |     x + 2y = 19",
-    answer: "57",
+      "Quacksie, Hobbie, Stripy, Grunther, Peanut, Chestnut und Mimi haben sich in fünf Häusern versteckt.\n\n" +
+      "In jedem Haus versteckt sich mindestens ein Tier. In genau zwei Häusern verstecken sich jeweils zwei Tiere.\n\n" +
+      "Jedes Haus hat eine andere Farbe, einen anderen Gegenstand und ein anderes Getränk. Jedes Tier kommt genau einmal vor.\n\n" +
+      "Finde mithilfe der 19 Hinweise alle richtigen Zuordnungen.",
     fragment: "W",
     hints: [
-      "Du hast zwei Gleichungen mit zwei Unbekannten. Versuche, eine Variable zu eliminieren.",
-      "Verdopple die zweite Gleichung und ziehe die erste Gleichung davon ab.",
-      "Du erhältst 3y = 21. Damit ist y = 7 und x = 5."
+      "Beginne mit den Hinweisen, die ein Haus an einer festen Position beschreiben.",
+      "Verbinde die Hinweise zu Hausfarben, Getränken und Gegenständen, bevor du alle Tiere verteilst.",
+      "Stripy versteckt sich ganz links und Grunther ganz rechts."
     ]
   },
 
@@ -464,6 +462,11 @@ function addChoices(choices) {
 function renderPuzzle() {
   content.innerHTML = "";
 
+  if (active.kind === "hide") {
+    HidePuzzle.render(content);
+    return;
+  }
+
   if (active.visual) {
     addVisual(active.visual);
   }
@@ -773,6 +776,10 @@ function checkAnswer() {
   if (!active || isSolved(active.day)) return;
 
   let correct = false;
+
+  if (active.kind === "hide") {
+    correct = HidePuzzle.check();
+  }
 
   if (active.kind === "input" || active.kind === "circuit") {
     const input = $("#answer-input");
