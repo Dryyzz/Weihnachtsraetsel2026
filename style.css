@@ -817,3 +817,52 @@ footer span:nth-child(2) {
 .winter-title {
   text-align: center;
 }
+
+/* === Responsive Raetselfenster Fix === */
+
+#puzzle-dialog {
+  max-width: calc(100% - 24px);
+  max-height: 92vh;
+  max-height: 92dvh;
+  overflow-y: auto;
+}
+
+#puzzle-dialog .letter {
+  max-height: none;
+  overflow: visible;
+  min-width: 0;
+}
+
+#puzzle-dialog .puzzle-content {
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+
+  #puzzle-dialog {
+    width: calc(100% - 16px);
+    max-width: calc(100% - 16px);
+    max-height: 94vh;
+    max-height: 94dvh;
+  }
+
+  #puzzle-dialog .letter {
+    margin: 5px;
+    padding: 28px 12px 22px;
+  }
+
+  #puzzle-dialog .letter::before {
+    inset: 4px;
+  }
+
+  #puzzle-dialog .puzzle-content {
+    max-width: 100%;
+  }
+
+  .masthead h1 {
+    font-size: clamp(24px, 7vw, 42px);
+    overflow-wrap: anywhere;
+  }
+}
