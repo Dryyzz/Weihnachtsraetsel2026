@@ -17,10 +17,10 @@ const puzzles = [
     title: "Wer versteckt sich wo?",
     kind: "hide",
     prompt:
-      "Quacksie, Hobbie, Stripy, Grunther, Peanut, Chestnut und Mimi haben sich in fünf Häusern versteckt.\n\n" +
-      "In jedem Haus versteckt sich mindestens ein Tier. In genau zwei Häusern verstecken sich jeweils zwei Tiere.\n\n" +
-      "Jedes Haus hat eine andere Farbe, einen anderen Gegenstand und ein anderes Getränk. Jedes Tier kommt genau einmal vor.\n\n" +
-      "Finde mithilfe der 19 Hinweise alle richtigen Zuordnungen.",
+  "Quacksie, Hobbie, Stripy, Grunther, Peanut, Chestnut und Mimi haben sich in fünf verschiedenfarbigen Häusern versteckt.\n\n" +
+  "In drei Häusern versteckt sich jeweils ein Tier, in den anderen beiden haben sich jeweils zwei zusammengetan.\n\n" +
+  "In jedem Versteck wird mit einem anderen Gegenstand hantiert und ein anderes Getränk geschlürft.\n\n" +
+  "Finde anhand der 19 Hinweise heraus, welches Haus welche Farbe hat, wer sich darin versteckt, womit die Tiere sich beschäftigen und was sie dabei leckeres trinken.",
     fragment: "W",
     hints: [
       "Beginne mit den Hinweisen, die ein Haus an einer festen Position beschreiben.",
