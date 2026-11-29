@@ -256,6 +256,53 @@ const calendar = $("#calendar");
 const dialog = $("#puzzle-dialog");
 const content = $("#puzzle-content");
 
+const modules = new Map();
+const pending = new Map();
+let opening = 0;
+window.AdventPuzzle = {
+  register(day, api) {
+    if (!DAYS.includes(day) || day < 9 || !api ||
+        !["render", "check", "reset"].every(k => typeof api[k] === "function")) {
+      throw new Error("Ungültiges Rätselmodul: " + day);
+    }
+    modules.set(day, api);
+  }
+};
+
+async function loadModule(day) {
+  if (pending.has(day)) return pending.get(day);
+  const base = `raetsel${String(day).padStart(2, "0")}`;
+  const task = (async () => {
+    const response = await fetch(base + ".json", { cache: "no-cache" });
+    if (!response.ok) throw new Error("Rätsel noch nicht verfügbar");
+    const meta = await response.json();
+    if (meta.day !== day || typeof meta.title !== "string" ||
+        typeof meta.prompt !== "string" || !Array.isArray(meta.hints) ||
+        (day !== 23 && meta.fragment !== puzzles.find(p => p.day === day).fragment)) {
+      throw new Error("Ungültige Rätselmetadaten");
+    }
+    const version = encodeURIComponent(meta.version || 1);
+    await Promise.all([
+      new Promise((resolve, reject) => {
+        const link = document.createElement("link");
+        link.rel = "stylesheet"; link.href = base + ".css?v=" + version;
+        link.onload = resolve; link.onerror = () => { link.remove(); reject(new Error("CSS fehlt")); };
+        document.head.appendChild(link);
+      }),
+      new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = base + ".js?v=" + version;
+        script.onload = resolve; script.onerror = () => { script.remove(); reject(new Error("JS fehlt")); };
+        document.head.appendChild(script);
+      })
+    ]);
+    if (!modules.has(day)) throw new Error("Modul nicht registriert");
+    return { ...meta, kind: "module", api: modules.get(day) };
+  })();
+  pending.set(day, task);
+  try { return await task; } catch (error) { pending.delete(day); throw error; }
+}
+
 let active = null;
 let selected = [];
 let hintLevel = 0;
@@ -351,8 +398,34 @@ function renderCalendar() {
    RÄTSEL ÖFFNEN
    ===================================================== */
 
-function openPuzzle(index) {
-  active = puzzles[index];
+async function openPuzzle(index) {
+  const ticket = ++opening;
+  const entry = puzzles[index];
+  if (!entry || !unlocked(entry.day)) return;
+  active = entry;
+  if (entry.day >= 9) {
+    active = null;
+    content.textContent = "Rätsel wird geladen …";
+    $("#dialog-date").textContent = `BRIEF NR. ${String(entry.day).padStart(2, "0")}`;
+    $("#puzzle-title").textContent = "Türchen " + entry.day;
+    $("#puzzle-prompt").textContent = "";
+    $("#feedback").textContent = "";
+    $("#hint-text").hidden = true;
+    $("#hint-button").hidden = true;
+    $("#check-answer").hidden = true;
+    $("#solved-message").hidden = true;
+    if (!dialog.open) dialog.showModal();
+    try {
+      const loaded = await loadModule(entry.day);
+      if (ticket !== opening || !dialog.open) return;
+      active = loaded;
+    } catch (error) {
+      if (ticket !== opening || !dialog.open) return;
+      content.textContent = "Dieses Rätsel ist noch nicht verfügbar. Bitte versuche es später erneut.";
+      console.warn(error);
+      return;
+    }
+  }
   selected = [];
   hintLevel = 0;
   mazePath = [];
@@ -382,7 +455,7 @@ function openPuzzle(index) {
     showSolved();
   }
 
-  dialog.showModal();
+  if (!dialog.open) dialog.showModal();
 }
 
 
@@ -445,6 +518,15 @@ function addChoices(choices) {
 
 function renderPuzzle() {
   content.innerHTML = "";
+
+  if (active.kind === "module") {
+    const current = active;
+    $("#check-answer").hidden = current.auto !== false;
+    current.api.render(content, () => {
+      if (active === current && dialog.open && !isSolved(current.day)) checkAnswer();
+    }, { fragments: { ...savedState.fragments } });
+    return;
+  }
 
   if (active.kind === "hide") {
     HidePuzzle.render(content);
@@ -786,6 +868,8 @@ function checkAnswer() {
 
   let correct = false;
 
+  if (active.kind === "module") correct = active.api.check();
+
   if (active.kind === "hide") {
     correct = HidePuzzle.check();
   }
@@ -900,7 +984,7 @@ function showSolved() {
   $("#check-answer").hidden = true;
   $("#hint-button").hidden = true;
 
-  content.querySelectorAll("button, input, select").forEach(element => {
+  content.querySelectorAll("button, input, select, textarea").forEach(element => {
     element.disabled = true;
   });
 
@@ -913,11 +997,13 @@ function showSolved() {
   replay.style.margin = "16px auto 0";
 
   replay.addEventListener("click", () => {
-    const index = puzzles.indexOf(active);
+    const index = puzzles.findIndex(p => p.day === active.day);
     const day = active.day;
 
     savedState.solved = savedState.solved.filter(d => d !== day);
     delete savedState.fragments[day];
+
+    if (active.kind === "module") active.api.reset();
 
     if (active.kind === "hide") {
       localStorage.removeItem("hide01-draft");
@@ -956,6 +1042,8 @@ $("#hint-button").addEventListener("click", showNextHint);
 $("#close-dialog").addEventListener("click", () => {
   dialog.close();
 });
+
+dialog.addEventListener("close", () => { if (!dialog.open) { opening++; active = null; } });
 
 dialog.addEventListener("click", event => {
   if (event.target === dialog) {
