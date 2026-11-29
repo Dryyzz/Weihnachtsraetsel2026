@@ -1,0 +1,19 @@
+.cipher-game {color:#514634; line-height:1.5; display:grid; gap:14px;}
+.cipher-game p,.cipher-game h3,.cipher-game h4 {margin:0 0 8px;}
+.cipher-intro {display:flex; align-items:center; gap:16px; font-weight:600;}
+.cipher-intro img {width:100px; height:auto; object-fit:contain;}
+.cipher-notes {display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px;}
+.cipher-notes section,.cipher-stage {background:#f5eedf; border:1px solid #c9b99e; padding:14px; border-radius:4px; min-width:0;}
+.cipher-square {display:grid; grid-template-columns:repeat(3,36px); gap:3px; justify-content:center;}
+.cipher-square span,.cipher-square input {box-sizing:border-box;width:36px;height:36px;text-align:center;border:1px solid #c9b99e;background:#fffaf0;padding:4px;display:grid;place-items:center;}
+.cipher-square .target {border:2px solid #987347;}
+.cipher-keys,.cipher-controls {display:flex; flex-wrap:wrap;align-items:center;gap:10px;}
+.cipher-keys input {width:40px;text-align:center;}
+.cipher-game button {border:1px solid #a9987c;background:#eee4d1;color:inherit;padding:8px 12px;border-radius:4px;cursor:pointer;}
+.cipher-game input,.cipher-game textarea {font:inherit;color:inherit;background:#fffaf0;border:1px solid #c9b99e;border-radius:3px;padding:6px;max-width:100%;}
+.cipher-game textarea {display:block;width:100%;box-sizing:border-box;margin:8px 0;}
+.cipher-wheel {max-width:320px;margin:auto;}.cipher-wheel svg {width:100%;display:block;}.cipher-wheel text {font:14px Georgia,serif;fill:#514634;}
+.cipher-controls {justify-content:center;margin:10px 0;}.cipher-controls output {min-width:30px;text-align:center;}
+.cipher-text,.cipher-map {font-family:monospace;overflow-wrap:anywhere;white-space:pre-wrap;letter-spacing:.06em;}
+.cipher-book {background:#fffaf0;padding:18px 18px 18px 40px;border-left:3px solid #bba47c;}
+.cipher-error,.cipher-feedback {color:#8b4939;}

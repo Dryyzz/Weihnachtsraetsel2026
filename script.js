@@ -31,20 +31,17 @@ const puzzles = [
 
   {
     day: 3,
-    title: "Die unmögliche Nachricht",
-    kind: "input",
+    title: "Stripys Geheimcode",
+    kind: "chiffre",
     prompt:
-      "Eine Nachricht wurde zweimal verschlüsselt.\n\n" +
-      "1. Zuerst wurde jeder Buchstabe durch seinen Gegenbuchstaben im Alphabet ersetzt (A ↔ Z, B ↔ Y usw.).\n" +
-      "2. Danach wurde jeder Buchstabe drei Stellen nach rechts verschoben.\n\n" +
-      "Entschlüssle die Nachricht und gib das ursprüngliche Wort ein.",
-    visual: "X L O K J",
-    answer: "FROST",
+      "Rätselmeister Stripy hat eine verschlüsselte Nachricht für dich vorbereitet. Den Schlüssel dazu hat er in drei seiner Knobeleien versteckt.\n\n" +
+      "Löse seine Aufgaben, knacke den Geheimcode und finde heraus, welchen Hinweis Quacksie in ihrem Buch für dich bereithält.\n\n" +
+      "Stripy ist gespannt, ob du seinen Code knacken kannst.",
     fragment: "I",
     hints: [
-      "Du musst die Verschlüsselung in umgekehrter Reihenfolge rückgängig machen.",
-      "Mache zuerst die Verschiebung rückwärts: Gehe bei jedem Buchstaben drei Stellen zurück.",
-      "Danach verwendest du die Gegenbuchstaben im Alphabet. Das Ergebnis ist FROST."
+      "Jede der drei Notizen liefert genau eine Ziffer des Schlüssels.",
+      "Die drei Verschiebungen wechseln sich bei jedem Buchstaben ab. Leerzeichen zählen dabei nicht mit.",
+      "Die entschlüsselte Nachricht verrät dir die Reihenfolge der Zeilen und die Position der gesuchten Buchstaben."
     ]
   },
 
@@ -467,6 +464,11 @@ function renderPuzzle() {
     return;
   }
 
+  if (active.kind === "chiffre") {
+    ChiffrePuzzle.render(content);
+    return;
+  }
+
   if (active.visual) {
     addVisual(active.visual);
   }
@@ -781,6 +783,10 @@ function checkAnswer() {
     correct = HidePuzzle.check();
   }
 
+  if (active.kind === "chiffre") {
+    correct = ChiffrePuzzle.check();
+  }
+
   if (active.kind === "input" || active.kind === "circuit") {
     const input = $("#answer-input");
     correct = normalized(input.value) === normalized(active.answer);
@@ -900,6 +906,10 @@ function showSolved() {
 
     if (active.kind === "hide") {
       localStorage.removeItem("hide01-draft");
+    }
+
+    if (active.kind === "chiffre") {
+      ChiffrePuzzle.reset();
     }
 
     persist();
