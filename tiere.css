@@ -1,0 +1,21 @@
+/* Tierillustrationen */
+.animal-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; width: 100%; pointer-events: none; }
+.animal-row img { display: block; height: auto; object-fit: contain; max-width: 28%; }
+.animal-top { max-width: 780px; margin: 0 auto 12px; padding: 0 4%; }
+.animal-top .ente { width: 100px; }
+.animal-top .ringelschwanz { width: 125px; }
+.animal-bottom { max-width: 780px; margin: 14px auto 0; padding: 0 2%; }
+.animal-bottom .maus { width: 48px; }
+.animal-bottom .hase { width: 85px; }
+.boar-family { display: flex; align-items: flex-end; justify-content: center; gap: 5px; flex: 1; min-width: 0; }
+.boar-family img { max-width: 30%; }
+.boar-family .large { width: 112px; }
+.boar-family .small { width: 52px; }
+@media (max-width: 600px) {
+ .animal-top .ente { width: 72px; }
+ .animal-top .ringelschwanz { width: 88px; }
+ .animal-bottom .hase { width: 56px; }
+ .animal-bottom .maus { width: 32px; }
+ .boar-family .large { width: 80px; }
+ .boar-family .small { width: 36px; }
+}

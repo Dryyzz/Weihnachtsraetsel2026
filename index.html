@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tiere.css">
 </head>
 <body>
   
@@ -17,6 +18,11 @@
     <header class="masthead">
       <h1>Adventskalender 2026</h1>
     </header>
+
+    <div class="animal-row animal-top" aria-hidden="true">
+      <img class="ente" src="tiere/ente.png" alt="">
+      <img class="ringelschwanz" src="tiere/ringelschwanz.png" alt="">
+    </div>
 
     <section class="calendar-paper">
       <div class="paper-heading">
@@ -34,8 +40,20 @@
           aria-label="Adventskalender mit zwölf Türchen">
       </div>
     </section>
-  </main>
 
+    <div class="animal-row animal-bottom" aria-hidden="true">
+      <img class="maus" src="tiere/maus.png" alt="">
+
+      <div class="boar-family">
+        <img class="small" src="tiere/wildschwein.png" alt="">
+        <img class="large" src="tiere/wildschwein.png" alt="">
+        <img class="small" src="tiere/wildschwein.png" alt="">
+      </div>
+
+      <img class="hase" src="tiere/hase.png" alt="">
+    </div>
+  </main>
+  
   <dialog id="puzzle-dialog">
     <article class="letter">
       <button class="close" id="close-dialog" aria-label="Brief schließen">×</button>
