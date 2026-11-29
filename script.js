@@ -64,23 +64,17 @@ const puzzles = [
 
   {
     day: 7,
-    title: "Die zwölf Verdächtigen",
-    kind: "choice",
+    title: "Der Fall der verschwundenen Plätzchen",
+    kind: "detektiv",
     prompt:
-      "Im Postzimmer wurde ein goldener Schlüssel gestohlen. " +
-      "Drei Personen kommen infrage: Ada, Ben und Clara.\n\n" +
-      "Ada sagt: „Ben war es.“\n" +
-      "Ben sagt: „Ada war es nicht.“\n" +
-      "Clara sagt: „Ben war es nicht.“\n\n" +
-      "Es gilt: Genau eine dieser drei Aussagen ist wahr. " +
-      "Wer hat den Schlüssel genommen?",
-    choices: ["Ada", "Ben", "Clara"],
-    answer: "Ada",
+      "Grunther wollte es sich gerade mit ein paar frisch gebackenen Plätzchen gemütlich machen. Doch auf dem Teller liegt kein einziges mehr.\n\n" +
+      "Chestnut hat bereits die ersten Spuren entdeckt und Grunther hat begonnen, die anderen Helfer zu befragen. Irgendetwas stimmt mit ihren Aussagen allerdings nicht.\n\n" +
+      "Hilf den beiden, die Hinweise zu untersuchen und herauszufinden, wer hinter dem Verschwinden der Plätzchen steckt.",
     fragment: "T",
     hints: [
-      "Nimm nacheinander jede Person als Täter an und prüfe alle drei Aussagen.",
-      "Wenn Ada die Täterin ist, sind Bens und Claras Aussagen unterschiedlich zu bewerten.",
-      "Bei Ada als Täterin sind Adas Aussage falsch, Bens Aussage falsch und Claras Aussage wahr."
+      "Vergleiche zunächst die Zeitangaben der Zeugen mit den Aufzeichnungen der Küchenuhr.",
+      "Nicht jeder, der mit einer Dose gesehen wurde, hatte darin Plätzchen.",
+      "Die Krümelspur und der Backzettel helfen dir dabei, das Versteck und das Motiv zu bestimmen."
     ]
   },
 
@@ -472,6 +466,16 @@ function renderPuzzle() {
     return;
   }
 
+  if (active.kind === "detektiv") {
+    $("#check-answer").hidden = true;
+
+    DetektivPuzzle.render(content, () => {
+      checkAnswer();
+    });
+
+    return;
+  }
+
   if (active.visual) {
     addVisual(active.visual);
   }
@@ -794,6 +798,10 @@ function checkAnswer() {
     correct = SpiegelPuzzle.check();
   }
 
+  if (active.kind === "detektiv") {
+    correct = DetektivPuzzle.check();
+  }
+
   if (active.kind === "input" || active.kind === "circuit") {
     const input = $("#answer-input");
     correct = normalized(input.value) === normalized(active.answer);
@@ -921,6 +929,10 @@ function showSolved() {
 
     if (active.kind === "spiegel") {
       SpiegelPuzzle.reset();
+    }
+
+    if (active.kind === "detektiv") {
+      DetektivPuzzle.reset();
     }
 
     persist();
