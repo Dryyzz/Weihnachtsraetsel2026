@@ -867,23 +867,49 @@ function setFeedback(message, good = false) {
   feedback.className = good ? "feedback good" : "feedback";
 }
 
-function showSolved() {
-  $("#solved-message").hidden = false;
 
-  if (active.fragment) {
-    $("#solved-message").textContent =
-      `✦ Gelöst! Dein Buchstabe für das Finale: ${active.fragment} ✦`;
-  } else {
-    $("#solved-message").textContent =
-      "✦ Das Weihnachtsgeheimnis ist gelüftet! ✦";
-  }
+function showSolved() {
+  const message = $("#solved-message");
+  message.hidden = false;
+
+  message.textContent = active.fragment
+    ? `Gelöst! Dein Buchstabe für das Finale: ${active.fragment}`
+    : "Rätsel erfolgreich gelöst!";
 
   $("#check-answer").hidden = true;
   $("#hint-button").hidden = true;
 
-  content.querySelectorAll("button, input").forEach(element => {
+  content.querySelectorAll("button, input, select").forEach(element => {
     element.disabled = true;
   });
+
+  const replay = document.createElement("button");
+
+  replay.type = "button";
+  replay.className = "hint-button";
+  replay.textContent = "Erneut spielen";
+  replay.style.display = "block";
+  replay.style.margin = "16px auto 0";
+
+  replay.addEventListener("click", () => {
+    const index = puzzles.indexOf(active);
+    const day = active.day;
+
+    savedState.solved = savedState.solved.filter(d => d !== day);
+    delete savedState.fragments[day];
+
+    if (active.kind === "hide") {
+      localStorage.removeItem("hide01-draft");
+    }
+
+    persist();
+    renderCalendar();
+
+    dialog.close();
+    openPuzzle(index);
+  });
+
+  message.appendChild(replay);
 }
 
 
