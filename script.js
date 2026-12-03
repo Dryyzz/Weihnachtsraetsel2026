@@ -31,19 +31,11 @@ const puzzles = [
 
   {
     day: 3,
-    title: "Stripys Geheimcode",
+    title: "Stripys geheimes Alphabet",
     kind: "chiffre",
-    prompt:
-    "Rätselmeister Stripy hat sich heute etwas Besonderes für dich ausgedacht: eine geheime Nachricht, die nicht jeder entschlüsseln kann.\n\n" +
-    "Den passenden Schlüssel hat er in drei seiner Knobeleien versteckt. Löse seine Aufgaben und nutze die Chiffrierscheibe, um herauszufinden, was seine Nachricht verbirgt.\n\n" +
-    "Doch damit ist Stripys Herausforderung noch nicht beendet …\n\n" +
-    "Ob du all seine Rätsel meistern kannst?",
+    prompt: "Stripy hat eine eigene Symbolschrift erfunden. Knacke seine Notizen und finde mit Quacksies Buch den geheimen Ort.",
     fragment: "I",
-    hints: [
-      "Jede der drei Notizen liefert genau eine Ziffer des Schlüssels.",
-      "Die drei Verschiebungen wechseln sich bei jedem Buchstaben ab. Leerzeichen zählen dabei nicht mit.",
-      "Die entschlüsselte Nachricht verrät dir die Reihenfolge der Zeilen und die Position der gesuchten Buchstaben."
-    ]
+    hints: ["Beginne mit den kurzen Wörtern in Stripys Notizen.", "Gleiche Symbole stehen immer für gleiche Buchstaben. Kurze Wörter in der Nachricht helfen weiter.", "Achte darauf, ob das Wasser fliesst oder ruht und ob eine Lichtquelle brennt."]
   },
 
   {
@@ -261,7 +253,7 @@ const pending = new Map();
 let opening = 0;
 window.AdventPuzzle = {
   register(day, api) {
-    if (!DAYS.includes(day) || day < 9 || !api ||
+    if (!DAYS.includes(day) || (day < 9 && day !== 3) || !api ||
         !["render", "check", "reset"].every(k => typeof api[k] === "function")) {
       throw new Error("Ungültiges Rätselmodul: " + day);
     }
@@ -417,7 +409,7 @@ async function openPuzzle(index) {
   const entry = puzzles[index];
   if (!entry || !unlocked(entry.day)) return;
   active = entry;
-  if (entry.day >= 9) {
+  if (entry.day === 3 || entry.day >= 9) {
     active = null;
     content.textContent = "Rätsel wird geladen …";
     $("#dialog-date").textContent = `RÄTSEL NR. ${String(entry.day).padStart(2, "0")}`;

@@ -3,11 +3,11 @@
   "title": "Stripys geheimes Alphabet",
   "prompt": "Stripy hat eine eigene Symbolschrift erfunden. Knacke seine Notizen und finde mit Quacksies Buch den geheimen Ort.",
   "fragment": "I",
-  "version": 3,
+  "version": 4,
   "auto": false,
   "hints": [
     "Beginne mit den kurzen Wörtern in Stripys Notizen.",
     "Gleiche Symbole stehen immer für gleiche Buchstaben. Kurze Wörter in der Nachricht helfen weiter.",
-    "Vergleiche Licht, Wasser und die Bewohner der vier Orte in Quacksies Buch."
+    "Achte darauf, ob das Wasser fliesst oder ruht und ob eine Lichtquelle brennt."
   ]
 }
