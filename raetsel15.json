@@ -1,13 +1,13 @@
 {
   "day": 15,
-  "title": "Chestnuts zerbrochenes Weihnachtsbild",
-  "prompt": "Chestnut hat sieben bunte Holzplättchen gefunden. Sie gehörten einmal zu einem quadratischen Weihnachtsbild. Hilf ihm, das Bild wieder zusammenzusetzen!",
+  "title": "Chestnuts Formenwerkstatt",
+  "prompt": "Chestnut hat sieben Holzplättchen zurechtgeschnitten. Erst möchte er ein Quadrat und einen Weihnachtsbaum legen, dann sein Meisterwerk: ein Porträt von Grunther! Der hat schon gefragt, ob man die Holzplättchen essen kann. Hilf Chestnut bei allen drei Formen.",
   "fragment": "T",
-  "version": 2,
+  "version": 3,
   "auto": false,
   "hints": [
-    "Beginne mit den beiden großen Dreiecken.",
-    "Die beiden großen Dreiecke können gemeinsam zwei Seiten des Quadrats bilden.",
-    "Das kleine Quadrat lässt sich diagonal einsetzen. Auch das Spiegeln des Parallelogramms ist erlaubt."
+    "Beginne mit den großen Dreiecken und den längsten Außenkanten.",
+    "Die Teile dürfen gedreht und gespiegelt werden. Prüfe jede Form, bevor du zur nächsten wechselst.",
+    "Bei Grunther können die kleinen Dreiecke die spitzen Ohren bilden."
   ]
 }

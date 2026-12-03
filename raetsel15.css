@@ -1,3 +1,5 @@
 .tg15{max-width:440px;margin:auto;min-width:0}.tg15-board{display:block;width:100%;height:auto;touch-action:manipulation;border:1px solid #b6a58b;border-radius:6px}.tg15-pieces{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:12px 0}.tg15 button{font:inherit;color:#51483e;background:#f5eee0;border:1px solid #b6a58b;border-radius:5px;padding:8px;cursor:pointer}.tg15-pieces button{padding:3px;min-width:0}.tg15-pieces svg{display:block;width:100%;height:auto}.tg15-pieces button[aria-pressed=true]{outline:2px solid #796b54}.tg15-controls{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.tg15-controls button{min-height:44px}
 
 .tg15-board [data-board-piece]{cursor:pointer}
+
+.tg15-stage{display:flex;flex-wrap:wrap;gap:6px;font-size:.85em;margin-bottom:10px}.tg15-stage span{padding:5px 8px;border:1px solid #c9bba3;border-radius:5px}.tg15-stage .current{font-weight:bold;border-color:#796b54}.tg15-feedback{min-height:2em}.tg15 button:disabled{opacity:.45;cursor:default}
