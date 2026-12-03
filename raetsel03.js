@@ -2,8 +2,8 @@
 const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ', symbols=[...'☀☾★☆♠♣♥♦◆◇▲△▼▽●○■□✚✿✦✧☘☁☂☃'];
 const perm='QWERTZUIOPASDFGHJKLYXCVBNM', enc=c=>symbols[perm.indexOf(c)], key='chiffre03-symbol-v2';
 const notes=[['KERZE','Sie wird kleiner, wenn sie Licht spendet.'],['STERN','Am Himmel oder auf der Spitze des Baumes.'],['PLAETZCHEN','Grunthers liebste kleine Weihnachtsleckerei.'],['SCHNEE','Er bedeckt die Landschaft, ohne sie zu waermen.'],['GLOCKE','Sie hat eine Zunge, aber spricht nicht.'],['WUNSCH','Man kann ihn auf einen Zettel schreiben.']];
-const message='FINDE IM BUCH DEN ORT AN DEM WEDER LICHT NOCH WASSER FEHLT ABER KEIN TIER WOHNT';
-const places=[['NORD','Eine Laterne brennt am Brunnen. Kein Tier hat hier sein Zuhause.'],['OST','Am Brunnen steht eine dunkle Laterne.'],['SUED','Eine Kerze brennt vor Hobbies Haus, doch der Brunnen ist trocken.'],['WEST','Am Bach leuchtet eine Laterne vor Mimis Haus.']];
+const message='FINDE IM BUCH DEN ORT AN DEM WEDER LICHT NOCH WASSER FEHLT UND EINE EINSAME LATERNE BRENNT';
+const places=[['NORD','Eine einsame Laterne brennt am Brunnen.'],['OST','Am Brunnen steht eine dunkle Laterne.'],['SUED','Eine Kerze brennt vor Hobbies Haus, doch der Brunnen ist trocken.'],['WEST','Am Bach leuchtet eine Laterne vor Mimis Haus.']];
 const used=[...new Set([...notes.map(n=>n[0]).join(''),...message.replaceAll(' ','')])].sort((a,b)=>perm.indexOf(a)-perm.indexOf(b));
 const fresh=()=>({map:{},selected:enc('E'),answer:''});let s;
 function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{}}
