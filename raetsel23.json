@@ -2,7 +2,7 @@
   "day": 23,
   "title": "Das Geheimnis des Weihnachtshauses",
   "prompt": "Die sieben Freunde haben eine Überraschung vorbereitet. Erkunde das Weihnachtshaus, sprich mit ihnen und benutze deine Fundstücke. Die elf gesammelten Buchstaben helfen dir, die elf Erinnerungen an der Geheimtür zuzuordnen.",
-  "version": 6,
+  "version": 7,
   "auto": true,
   "hints": [
     "Du kannst jederzeit zwischen den sechs Räumen wechseln.",
