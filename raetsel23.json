@@ -1,1 +1,12 @@
-{"day":23,"title":"Das Geheimnis des Weihnachtshauses","prompt":"Die sieben Freunde haben eine Überraschung vorbereitet. Erkunde das Weihnachtshaus, sprich mit ihnen und benutze deine Fundstücke. Die elf gesammelten Buchstaben öffnen das letzte Schloss.","version":3,"auto":true,"hints":["Du kannst jederzeit zwischen den sechs Räumen wechseln.","Wähle einen Gegenstand im Inventar und klicke dann auf sein Ziel oder einen zweiten Gegenstand.","Grunther mag Plätzchen. Quacksie vermisst einen Schlüssel."]}
+{
+  "day": 23,
+  "title": "Das Geheimnis des Weihnachtshauses",
+  "prompt": "Die sieben Freunde haben eine Überraschung vorbereitet. Erkunde das Weihnachtshaus, sprich mit ihnen und benutze deine Fundstücke. Die elf gesammelten Buchstaben helfen dir, die elf Erinnerungen an der Geheimtür zuzuordnen.",
+  "version": 5,
+  "auto": true,
+  "hints": [
+    "Du kannst jederzeit zwischen den sechs Räumen wechseln.",
+    "Wähle einen Gegenstand im Inventar und klicke dann auf sein Ziel oder einen zweiten Gegenstand.",
+    "Grunther mag Plätzchen. Quacksie vermisst einen Schlüssel."
+  ]
+}
